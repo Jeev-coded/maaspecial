@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maa — Happy Mother's Day 💐</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --pink:#e8477a;
+  --pinkd:#c0204e;
+  --rose:#ff6b9d;
+  --bg:#fff0f5;
+  --text:#3d0c20;
+  --sub:#7a3050;
+  --card:rgba(255,255,255,0.72);
+}
+
+body{
+  font-family:'Hind',sans-serif;
+  background:linear-gradient(160deg,#fff0f5 0%,#fcd9ea 60%,#f7c5df 100%);
+  overflow:hidden;
+  height:100vh;
+}
+
+/* BACKGROUND */
+#bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(40px);
+}
+
+/* PETALS */
+.fpetal{
+  position:fixed;
+  pointer-events:none;
+  z-index:1;
+  animation:riseUp var(--fd) linear infinite var(--fdelay);
+  opacity:0;
+}
+
+@keyframes riseUp{
+  0%{
+    transform:translateY(105vh) rotate(0deg);
+    opacity:0;
+  }
+
+  10%{
+    opacity:0.8;
+  }
+
+  100%{
+    transform:translateY(-10vh) rotate(540deg);
+    opacity:0;
+  }
+}
+
+/* PAGE SYSTEM */
+.page{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:2rem;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.4s;
+  z-index:2;
+}
+
+.page.active{
+  opacity:1;
+  pointer-events:all;
+}
+
+/* BUTTONS */
+button{
+  border:none;
+  cursor:pointer;
+  border-radius:50px;
+  font-family:'Hind',sans-serif;
+}
+
+.byes,.cbtn,.fwbtn{
+  background:linear-gradient(135deg,var(--rose),var(--pinkd));
+  color:#fff;
+  padding:1rem 2.5rem;
+  font-size:1.1rem;
+  box-shadow:0 8px 25px rgba(232,71,122,0.4);
+}
+
+.bno{
+  background:#fff;
+  color:var(--sub);
+  padding:1rem 2rem;
+  position:absolute;
+}
+
+.btnrow{
+  position:relative;
+  height:90px;
+  width:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* TITLES */
+h1,h2{
+  font-family:'Playfair Display',serif;
+  color:var(--text);
+}
+
+.p1-title{
+  font-size:4rem;
+}
+
+.p2-title,
+.ftitle{
+  font-size:3rem;
+}
+
+.p1-sub,
+.p2-sub,
+.fmsg{
+  color:var(--sub);
+  margin-top:1rem;
+  line-height:1.8;
+}
+
+/* HEART */
+.p1-heart,
+.p2-icon,
+.femoji{
+  font-size:4rem;
+  animation:beat 1.5s infinite;
+}
+
+@keyframes beat{
+  50%{
+    transform:scale(1.15);
+  }
+}
+
+/* PLAYER */
+.player-card{
+  margin-top:2rem;
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:1.2rem 2rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  cursor:pointer;
+}
+
+.play-btn{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--pinkd));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:1.2rem;
+}
+
+audio{
+  display:none;
+}
+
+/* LETTER */
+.letter{
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  padding:2.5rem;
+  border-radius:25px;
+  max-width:700px;
+  line-height:1.9;
+  color:var(--text);
+  box-shadow:0 10px 40px rgba(232,71,122,0.15);
+}
+
+.lhdr{
+  font-size:2.5rem;
+  margin-bottom:1rem;
+  color:var(--pinkd);
+  font-family:'Playfair Display',serif;
+}
+
+.hi{
+  color:var(--pinkd);
+  font-weight:bold;
+}
+
+.lsign{
+  margin-top:1.5rem;
+  font-style:italic;
+  color:var(--pinkd);
+}
+
+/* JOURNEY */
+.jgrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  margin-top:2rem;
+  width:90%;
+  max-width:800px;
+}
+
+.jcard{
+  background:var(--card);
+  border-radius:20px;
+  overflow:hidden;
+  backdrop-filter:blur(15px);
+}
+
+.photo-box{
+  width:100%;
+  aspect-ratio:4/3;
+  background:#ffd6e8;
+  overflow:hidden;
+}
+
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.jcard-info{
+  padding:1.2rem;
+}
+
+.jyear{
+  font-size:1.4rem;
+  color:var(--pinkd);
+  font-family:'Playfair Display',serif;
+}
+
+.jcap{
+  margin-top:0.5rem;
+  color:var(--sub);
+  line-height:1.7;
+}
+
+/* LIGHTBOX */
+#lb{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+  z-index:100;
+}
+
+#lb.open{
+  opacity:1;
+  pointer-events:all;
+}
+
+#lb img{
+  max-width:90vw;
+  max-height:90vh;
+  border-radius:20px;
+}
+
+.lbx{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:2rem;
+  background:none;
+  color:#fff;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+
+  .jgrid{
+    grid-template-columns:1fr;
+  }
+
+  .p1-title{
+    font-size:2.5rem;
+  }
+
+  .p2-title,
+  .ftitle{
+    font-size:2rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="bg">
+  <div class="blob" style="width:300px;height:300px;background:rgba(247,168,192,0.4);top:-50px;left:-50px;"></div>
+  <div class="blob" style="width:250px;height:250px;background:rgba(232,71,122,0.18);bottom:-40px;right:-40px;"></div>
+</div>
+
+<div id="petals"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+
+  <div class="p1-heart">🌸</div>
+
+  <h1 class="p1-title">
+    क्या आप मुझसे<br>
+    प्यार करती हैं?
+  </h1>
+
+  <p class="p1-sub">
+    माँ… बस एक सवाल है आज 🥺
+  </p>
+
+  <div class="btnrow">
+
+    <button class="byes" onclick="showPage(2)">
+      हाँ, बिल्कुल करती हूँ 💛
+    </button>
+
+    <button class="bno" id="bno">
+      नहीं
+    </button>
+
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+
+  <div class="p2-icon">💐</div>
+
+  <h2 class="p2-title">
+    जानता था… माँ कभी ना नहीं कहती
+  </h2>
+
+  <p class="p2-sub">
+    आपके लिए एक छोटी सी सौगात 🎵
+  </p>
+
+  <div class="player-card" onclick="toggleSong()">
+
+    <div class="play-btn" id="playbtn">▶</div>
+
+    <div>
+      <div>माँ — तारे ज़मीन पर</div>
+      <small>शंकर महादेवन</small>
+    </div>
+
+  </div>
+
+  <audio id="audio" loop>
+    <source src="maa.mp3" type="audio/mpeg">
+  </audio>
+
+  <br><br>
+
+  <button class="cbtn" onclick="showPage(3)">
+    आगे चलें ✨
+  </button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+
+  <div class="letter">
+
+    <div class="lhdr">प्रिय माँ</div>
+
+    <p>
+      आपने कभी थकान नहीं दिखाई,
+      कभी हार नहीं मानी।
+      जब पूरी दुनिया मुझे समझ नहीं पाई,
+      आपने मुझे
+      <span class="hi">बिना एक शब्द कहे</span>
+      समझ लिया।
+    </p>
+
+    <br>
+
+    <p>
+      आपकी आँखों में जो रोशनी है,
+      वो मेरे लिए हमेशा सूरज की तरह रही है।
+      जब भी अँधेरा हुआ,
+      <span class="hi">आपने हाथ थामा</span>
+      — हमेशा।
+    </p>
+
+    <br>
+
+    <p>
+      हर मुश्किल में,
+      हर खुशी में —
+      आप वहाँ थीं।
+      <span class="hi">आप हमेशा थीं।</span>
+    </p>
+
+    <div class="lsign">
+      आपका, हमेशा के लिए 🌸
+    </div>
+
+    <br>
+
+    <button class="cbtn" onclick="showPage(4)">
+      हमारा सफर देखें 📸
+    </button>
+
+  </div>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+
+  <h2 class="ftitle">
+    हमारा सफर 📸
+  </h2>
+
+  <div class="jgrid">
+
+    <div class="jcard">
+
+      <div class="photo-box" onclick="openLb(0)">
+        <img id="pimg0" src="photo1.jpeg">
+      </div>
+
+      <div class="jcard-info">
+
+        <div class="jyear">बचपन</div>
+
+        <p class="jcap">
+          वो मासूम मुस्कान,
+          वो छोटे-छोटे हाथ —
+          आपकी हर याद अनमोल है।
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="jcard">
+
+      <div class="photo-box" onclick="openLb(1)">
+        <img id="pimg1" src="photo2.jpeg">
+      </div>
+
+      <div class="jcard-info">
+
+        <div class="jyear">आज</div>
+
+        <p class="jcap">
+          आप आज भी उतनी ही खूबसूरत हैं —
+          बाहर से और अंदर से।
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <br><br>
+
+  <button class="fwbtn" onclick="showPage(5)">
+    अंत में एक बात 💛
+  </button>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+
+  <div class="femoji">🌸</div>
+
+  <h2 class="ftitle">
+    Happy Mother's Day<br>
+    माँ
+  </h2>
+
+  <p class="fmsg">
+    आप सिर्फ़ माँ नहीं हैं —
+    आप मेरी सबसे अच्छी दोस्त,
+    मेरी प्रेरणा,
+    और मेरी सबसे बड़ी ताकत हैं।
+  </p>
+
+  <br>
+
+  <button class="fwbtn" onclick="alert('💖 Happy Mother’s Day Maa 💖')">
+    🎆 जश्न मनाएँ!
+  </button>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+
+  <button class="lbx" onclick="closeLb()">
+    ✕
+  </button>
+
+  <img id="lbimg">
+
+</div>
+
+<script>
+
+/* PETALS */
+const petals=['🌸','🌺','🌷','💐','🌼'];
+
+const pd=document.getElementById('petals');
+
+for(let i=0;i<15;i++){
+
+  const d=document.createElement('div');
+
+  d.className='fpetal';
+
+  d.textContent=petals[i%petals.length];
+
+  d.style.left=Math.random()*100+'%';
+
+  d.style.fontSize=(1+Math.random()*1.5)+'rem';
+
+  d.style.setProperty('--fd',(8+Math.random()*8)+'s');
+
+  d.style.setProperty('--fdelay','-'+Math.random()*10+'s');
+
+  pd.appendChild(d);
+}
+
+/* PAGE SYSTEM */
+function showPage(n){
+
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  document.getElementById('p'+n).classList.add('active');
+}
+
+/* NO BUTTON ESCAPE */
+const bno=document.getElementById('bno');
+
+bno.addEventListener('mouseenter',()=>{
+
+  const x=Math.random()*250-120;
+
+  const y=Math.random()*150-75;
+
+  bno.style.transform=`translate(${x}px,${y}px)`;
+});
+
+bno.addEventListener('click',()=>showPage(2));
+
+/* SONG */
+const audio=document.getElementById('audio');
+
+let playing=false;
+
+function toggleSong(){
+
+  if(!playing){
+
+    audio.play();
+
+    document.getElementById('playbtn').textContent='⏸';
+
+    playing=true;
+
+  } else {
+
+    audio.pause();
+
+    document.getElementById('playbtn').textContent='▶';
+
+    playing=false;
+  }
+}
+
+/* LIGHTBOX */
+const imgs=[
+  "photo1.jpeg",
+  "photo2.jpeg"
+];
+
+function openLb(i){
+
+  document.getElementById('lbimg').src=imgs[i];
+
+  document.getElementById('lb').classList.add('open');
+}
+
+function closeLb(){
+
+  document.getElementById('lb').classList.remove('open');
+}
+
+</script>
+
+</body>
+</html>
